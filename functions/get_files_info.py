@@ -21,13 +21,10 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
             path = os.path.join(target_dir, name)
             is_dir = os.path.isdir(path)
             size = os.path.getsize(path)
-            dir_details.append(
-                f"- {directory}: file_size={size} bytes, is_dir={is_dir}"
-            )
+            dir_details.append(f"- {name}: file_size={size} bytes, is_dir={is_dir}")
 
         result = "\n".join(dir_details)
         formatted_result = f"Results for '{name}' directory:\n{result}"
-        print(formatted_result)
         return formatted_result
 
     except Exception as e:
